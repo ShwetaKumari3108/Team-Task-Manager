@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111827;
+  background: #ffffff;
+  font-family: Inter, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(249, 115, 22, 0.08), transparent 24rem),
+    linear-gradient(315deg, rgba(20, 184, 166, 0.08), transparent 28rem),
+    #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-navy-800 bg-white shadow-panel;
+  }
+
+  .creative-card {
+    @apply relative overflow-hidden rounded-2xl border border-navy-800 bg-white shadow-panel transition hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .creative-card::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-1 bg-violet-cta;
+  }
+
+  .soft-band {
+    @apply rounded-3xl border border-navy-800 bg-white/85 shadow-panel backdrop-blur;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-navy-800 bg-white px-4 py-3 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-violet-cta focus:ring-2 focus:ring-violet-cta/25;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-violet-cta px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-hover disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-navy-800 bg-white px-4 py-3 text-sm font-semibold text-slate-950 transition hover:border-violet-cta hover:text-violet-hover disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-navy-800 bg-white text-slate-700 transition hover:border-violet-cta hover:text-violet-hover;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold;
+  }
+}
