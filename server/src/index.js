@@ -34,6 +34,15 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
+app.get("/", (_req, res) => {
+  res.json({
+    status: "ok",
+    message: "TeamFlow API is running",
+    frontend: process.env.CLIENT_URL || "http://localhost:5173",
+    health: "/health"
+  });
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api", taskRoutes);
