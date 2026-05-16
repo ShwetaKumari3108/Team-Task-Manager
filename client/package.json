@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "start": "vite preview --host 0.0.0.0 --port $PORT"
+    "start": "serve -s dist -l tcp://0.0.0.0:$PORT",
+    "railway:build": "npm run build"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.4.1",
@@ -16,7 +17,8 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.0",
-    "recharts": "^2.15.3"
+    "recharts": "^2.15.3",
+    "serve": "^14.2.4"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",

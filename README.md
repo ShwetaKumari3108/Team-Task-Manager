@@ -53,17 +53,38 @@ npm run seed --workspace server
 - Admin: `admin@example.com` / `123456`
 - Member: `member@example.com` / `123456`
 
-## Railway Notes
+## Railway Deployment
 
-Create a PostgreSQL database service and set these backend environment variables:
+Create three Railway services:
 
-- `DATABASE_URL`
-- `JWT_SECRET`
-- `CLIENT_URL`
-- `PORT`
+1. PostgreSQL database
+2. Backend service with root directory set to `server`
+3. Frontend service with root directory set to `client`
 
-Set the frontend variable:
+Backend variables:
 
-- `REACT_APP_API_URL=https://your-backend.up.railway.app`
+```env
+DATABASE_URL=<Railway PostgreSQL DATABASE_URL>
+JWT_SECRET=<long-random-secret>
+CLIENT_URL=https://client-production-797a.up.railway.app
+```
 
-The Vite client also accepts `VITE_API_URL`.
+If you have multiple frontend URLs, separate them with commas:
+
+```env
+CLIENT_URL=https://client-production-797a.up.railway.app,https://your-custom-domain.com
+```
+
+Frontend variables:
+
+```env
+VITE_API_URL=https://your-backend-service.up.railway.app
+REACT_APP_API_URL=https://your-backend-service.up.railway.app
+```
+
+Railway build/start commands are already defined in:
+
+- `client/railway.json`
+- `server/railway.json`
+
+The backend Railway build runs Prisma migrations with `prisma migrate deploy`.
