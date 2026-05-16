@@ -4,18 +4,20 @@ import TeamFlowLogo from "./TeamFlowLogo";
 export default function AuthShell({ title, subtitle, children }) {
   return (
     <main className="grid min-h-screen bg-white text-slate-950 lg:grid-cols-[1fr_1.05fr]">
-      <section className="hidden border-r border-navy-800 bg-slate-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+      <section className="hidden border-r border-navy-800 bg-white p-12 text-slate-950 lg:flex lg:flex-col lg:justify-between">
         <div>
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-purple-400/30 bg-white px-4 py-2 text-sm font-bold text-purple-700">
+          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-bold text-violet-hover shadow-sm">
             <TeamFlowLogo className="h-12 w-12" />
             TeamFlow
           </div>
-          <h1 className="max-w-xl text-5xl font-extrabold leading-tight">Tasks, people, and deadlines in one calm workspace.</h1>
+          <h1 className="max-w-xl text-5xl font-extrabold leading-tight text-slate-950">
+            Tasks, people, and deadlines in one <span className="text-violet-cta">calm workspace.</span>
+          </h1>
         </div>
         <div className="grid gap-4">
           {["Project admins can invite teammates", "Members update their own work", "Dashboards track progress and overdue tasks"].map((item) => (
-            <div key={item} className="flex items-center gap-3 text-slate-200">
-              <CheckCircle2 className="text-emerald-400" size={20} />
+            <div key={item} className="flex items-center gap-3 text-slate-800">
+              <CheckCircle2 className="text-violet-cta" size={20} />
               {item}
             </div>
           ))}

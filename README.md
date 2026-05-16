@@ -87,4 +87,7 @@ Railway build/start commands are already defined in:
 - `client/railway.json`
 - `server/railway.json`
 
-The backend Railway build runs Prisma migrations with `prisma migrate deploy`.
+The backend Railway start command runs Prisma migrations with `prisma migrate deploy` and seeds demo logins automatically:
+
+- Admin: `admin@example.com` / `123456`
+- Member: `member@example.com` / `123456`
